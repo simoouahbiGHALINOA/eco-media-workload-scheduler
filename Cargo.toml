@@ -1,0 +1,12 @@
+[package]
+name = "eco-media-workload-scheduler"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+name = "eco_media_workload_scheduler"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eco-media-workload-scheduler"
+path = "src/main.rs"
