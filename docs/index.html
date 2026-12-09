@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Rust scheduler for media production assets, dependencies, deadlines, and resource conflicts.">
+  <title>Media Production Workload Scheduler</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101725; color: #e8eef9; }
+    body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.65; }
+    h1 { line-height: 1.15; color: #8bd5ca; }
+    a { color: #91c8ff; }
+    code { color: #ffd580; }
+    .card { padding: 1.25rem; border: 1px solid #33425a; border-radius: 12px; background: #172235; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Media Production Workload Scheduler</h1>
+    <p>A deterministic Rust planner that schedules production work against asset readiness, dependency order, deadlines, and shared studio resources.</p>
+    <section class="card">
+      <h2>What it checks</h2>
+      <ul>
+        <li>Required footage, audio, graphics, or other assets are known and available.</li>
+        <li>Dependencies finish before downstream work begins.</li>
+        <li>Reservations and planned work never overlap on an exclusive resource.</li>
+        <li>Every scheduled task finishes by its declared deadline.</li>
+      </ul>
+    </section>
+    <p><a href="https://github.com/simoouahbighalinoa/eco-media-workload-scheduler">Source repository</a> · <a href="architecture.md">Architecture</a> · <a href="https://github.com/simoouahbighalinoa/eco-media-workload-scheduler/blob/main/README.md">README and validation commands</a></p>
+  </main>
+</body>
+</html>

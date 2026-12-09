@@ -1,22 +1,45 @@
-use eco_media_workload_scheduler::{Item, select};
+use eco_media_workload_scheduler::{Asset, ProductionTask, schedule};
 
 fn main() {
-    let items = [
-        Item {
-            id: "primary".into(),
-            priority: 5,
-            active: true,
+    let assets = [
+        Asset {
+            id: "episode-42-footage".into(),
+            available_at: 0,
         },
-        Item {
-            id: "secondary".into(),
-            priority: 2,
-            active: true,
+        Asset {
+            id: "episode-42-score".into(),
+            available_at: 15,
         },
     ];
-    match select(&items, 1) {
-        Ok(selection) => println!("Media production: {:?}", selection.selected),
+    let tasks = [
+        ProductionTask {
+            id: "ingest".into(),
+            asset_ids: vec!["episode-42-footage".into()],
+            depends_on: vec![],
+            resource: "ingest-bay-1".into(),
+            duration: 10,
+            deadline: 120,
+        },
+        ProductionTask {
+            id: "final-mix".into(),
+            asset_ids: vec!["episode-42-score".into()],
+            depends_on: vec!["ingest".into()],
+            resource: "audio-suite-a".into(),
+            duration: 20,
+            deadline: 180,
+        },
+    ];
+    match schedule(&tasks, &assets, &[], 0) {
+        Ok(plan) => {
+            for task in plan.tasks {
+                println!(
+                    "{} | {} | {}..{}",
+                    task.id, task.resource, task.start, task.end
+                );
+            }
+        }
         Err(error) => {
-            eprintln!("selection failed: {error:?}");
+            eprintln!("unable to schedule production: {error}");
             std::process::exit(1);
         }
     }
