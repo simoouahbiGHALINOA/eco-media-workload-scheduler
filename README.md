@@ -1,16 +1,14 @@
-# eco-media-workload-scheduler
+﻿# eco-media-workload-scheduler
 
-A bounded workload scheduler with deadline, priority, and dependency-aware selection.
-
-## Domain
-
-This repository implements media production behavior around assets and publication records.
+A deterministic Rust planner for media production pipelines. It plans ingest, edit, render, mix, and delivery work against asset availability, task dependencies, resource reservations, and hard deadlines.
 
 ## Run
 
 ```powershell
 cargo run
 ```
+
+The example prints a small episode plan. The library API is `schedule(tasks, assets, reservations, now)`: all time values use one caller-selected integer unit (for example, minutes from an epoch).
 
 ## Validate
 
@@ -21,10 +19,6 @@ cargo test --all-targets
 cargo build --all-targets
 ```
 
-## Architecture
+The scheduler rejects unknown assets/dependencies, cycles, invalid or overlapping external reservations, and work that cannot meet its deadline. It uses deterministic earliest-deadline-first ordering and is a planning heuristic, not a proof of globally optimal schedules.
 
-- Typed Rust domain model
-- Explicit error types
-- Deterministic selection or integrity logic
-- Unit tests
-- GitHub Actions CI
+See [Architecture](docs/architecture.md) and the [project site](docs/index.html).
