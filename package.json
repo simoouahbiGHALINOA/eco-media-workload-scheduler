@@ -1,5 +1,5 @@
 {
-  "name": "eco-media-workload-scheduler",
+  "name": "@eco/media-workload-scheduler",
   "private": true,
   "version": "1.0.0",
   "license": "MIT",
